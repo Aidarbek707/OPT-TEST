@@ -33,7 +33,7 @@ class Student(models.Model):
 
 
 class Subject(models.Model):
-    name = models.CharField(max_length=100)
+    name = models.CharField(max_length=255, unique=True)
 
     def __str__(self):
         return self.name
@@ -50,3 +50,26 @@ class Question(models.Model):
 
     def __str__(self):
         return f"{self.subject.name}: {self.text[:50]}..."
+
+
+class Payment(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE)
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.student} - {self.amount}"
+
+
+class Question(models.Model):
+    subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    text = models.TextField()
+    correct_answer = models.CharField(max_length=1)  # A B C D
+    score = models.IntegerField(default=1)
+
+
+class AnswerOption(models.Model):
+    question = models.ForeignKey(Question, related_name='options', on_delete=models.CASCADE)
+    label = models.CharField(max_length=1)  # A B C D
+    text = models.CharField(max_length=255)
+

@@ -1,22 +1,42 @@
-from rest_framework import viewsets, serializers
-from .models import Book, Student
+from rest_framework import serializers
+from .models import *
+
 
 class BookSerializer(serializers.ModelSerializer):
     class Meta:
         model = Book
         fields = '__all__'
 
+
+class SubjectSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Subject
+        fields = '__all__'
+
+
 class StudentSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Student
-        fields = '__all__'
-
-# ViewSet түзүү
-class StudentViewSet(viewsets.ModelViewSet):
-    queryset = Student.objects.all()
-    serializer_class = StudentSerializer
+    subjects = SubjectSerializer(many=True, read_only=True)
 
     class Meta:
         model = Student
         fields = '__all__'
 
+
+class PaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
+        fields = '__all__'
+
+
+class AnswerOptionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AnswerOption
+        fields = ['label', 'text']
+
+
+class QuestionSerializer(serializers.ModelSerializer):
+    options = AnswerOptionSerializer(many=True)
+
+    class Meta:
+        model = Question
+        fields = ['id', 'text', 'options', 'score']

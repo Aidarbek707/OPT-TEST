@@ -8,6 +8,8 @@ from drf_yasg import openapi
 from .views import (
     StudentViewSet,
     SubjectViewSet,
+    PaymentViewSet,
+    QuestionViewSet,
     test_view,
 
     # 🔹 API function views
@@ -27,6 +29,10 @@ from . import views
 router = DefaultRouter()
 router.register(r'students', StudentViewSet, basename='student')
 router.register(r'subjects', SubjectViewSet, basename='subject')
+router.register(r'payments', PaymentViewSet, basename='payment')
+router.register(r'questions', QuestionViewSet, basename='question')
+
+urlpatterns = router.urls
 
 
 # =========================

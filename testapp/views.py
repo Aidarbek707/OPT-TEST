@@ -1,11 +1,54 @@
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
-from .models import Student, Subject, Book, Question
-from .serializers import BookSerializer
+from .models import Student, Subject, Book, Question, Payment
+from .serializers import BookSerializer, StudentSerializer, SubjectSerializer, PaymentSerializer, QuestionSerializer
 from rest_framework import viewsets, serializers
 from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 import random
+
+
+class StudentViewSet(viewsets.ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+    @action(detail=True, methods=['post'])
+    def choose_subjects(self, request, pk=None):
+        student = self.get_object()
+        subject_ids = request.data.get('subjects', [])
+        student.subjects.set(subject_ids)
+        return Response({'status': 'subjects selected'})
+
+
+class SubjectViewSet(viewsets.ModelViewSet):
+    queryset = Subject.objects.all()
+    serializer_class = SubjectSerializer
+
+
+class PaymentViewSet(viewsets.ModelViewSet):
+    queryset = Payment.objects.all()
+    serializer_class = PaymentSerializer
+
+
+class QuestionViewSet(viewsets.ModelViewSet):
+    queryset = Question.objects.all()
+    serializer_class = QuestionSerializer
+
+    @action(detail=True, methods=['post'])
+    def submit_answer(self, request, pk=None):
+        question = self.get_object()
+        answer = request.data.get('answer')
+
+        if answer == question.correct_answer:
+            return Response({
+                'correct': True,
+                'score': question.score
+            })
+
+        return Response({
+            'correct': False,
+            'score': 0
+        })
 
 
 @api_view(['POST'])
