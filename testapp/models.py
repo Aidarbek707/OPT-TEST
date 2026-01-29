@@ -18,12 +18,9 @@ class Student(models.Model):
     school = models.CharField(max_length=200)
     grade = models.CharField(max_length=20)
     phone = models.CharField(max_length=20)
-
-    # География
     oblast = models.CharField(max_length=50)  # область
     rayon = models.CharField(max_length=50)  # район
     ayyl = models.CharField(max_length=50)  # айыл
-
     paid = models.BooleanField(default=False)
     score = models.IntegerField(default=0)
     email = models.EmailField(max_length=100, blank=True, null=True)  # кошумча талаа
@@ -60,12 +57,17 @@ class Payment(models.Model):
     def __str__(self):
         return f"{self.student} - {self.amount}"
 
-
 class Question(models.Model):
-    subject = models.ForeignKey(Subject, on_delete=models.CASCADE)
+    subject = models.ForeignKey('Subject', on_delete=models.CASCADE)
     text = models.TextField()
-    correct_answer = models.CharField(max_length=1)  # A B C D
-    score = models.IntegerField(default=1)
+    option_a = models.CharField(max_length=255)
+    option_b = models.CharField(max_length=255)
+    option_c = models.CharField(max_length=255)
+    option_d = models.CharField(max_length=255)
+    correct_answer = models.CharField(max_length=1)
+
+    def __str__(self):
+        return f"{self.text} ({self.subject.name})"
 
 
 class AnswerOption(models.Model):
