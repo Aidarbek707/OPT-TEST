@@ -17,7 +17,9 @@ from .views import (
     api_payment,
     api_subjects,
     api_questions,
+    api_add_questions,
     api_result,
+    api_balance,
 )
 
 from . import views
@@ -60,6 +62,11 @@ urlpatterns = [
     # =========================
     path('', views.register, name='register'),
     path('payment/', views.payment, name='payment'),
+    path('payment/topup/', views.topup_balance, name='topup_balance'),
+    path('manage-questions/', views.manage_questions, name='manage_questions'),
+    path('manage-questions/add/', views.question_add, name='question_add'),
+    path('manage-questions/<int:pk>/edit/', views.question_edit, name='question_edit'),
+    path('manage-questions/<int:pk>/delete/', views.question_delete, name='question_delete'),
     path('subjects/', views.subjects, name='subjects'),
     path('test/<str:subject_name>/', test_view, name='test'),
     path('test_all/', views.test_all_view, name='test_all'),
@@ -68,13 +75,15 @@ urlpatterns = [
     # =========================
     # API ENDPOINTS
     # =========================
-    path('api/', include(router.urls)),
-
     path('api/register/', api_register, name='api_register'),
     path('api/payment/', api_payment, name='api_payment'),
     path('api/subjects/', api_subjects, name='api_subjects'),
+    path('api/questions/add/', api_add_questions, name='api_add_questions'),
     path('api/questions/<int:subject_id>/', api_questions, name='api_questions'),
     path('api/result/<int:student_id>/', api_result, name='api_result'),
+    path('api/balance/<int:student_id>/', api_balance, name='api_balance'),
+    path('api/', views.api_index, name='api_index'),
+    path('api/', include(router.urls)),
 
     # =========================
     # SWAGGER / REDOC

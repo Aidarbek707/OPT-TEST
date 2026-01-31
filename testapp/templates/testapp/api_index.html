@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>OPT API</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 30px; }
+        .container { max-width: 700px; margin: 0 auto; background: #fff; padding: 35px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #1e3a5f; margin-bottom: 8px; }
+        .subtitle { color: #64748b; margin-bottom: 25px; }
+        .api-list { list-style: none; padding: 0; margin: 0; }
+        .api-list li { padding: 14px 18px; margin-bottom: 10px; background: #f8fafc; border-radius: 10px; border-left: 4px solid #2563eb; }
+        .api-list a { color: #2563eb; text-decoration: none; font-weight: 500; }
+        .api-list a:hover { text-decoration: underline; }
+        .api-list .label { color: #64748b; font-size: 14px; margin-right: 10px; }
+        .manage-link { background: #ecfdf5 !important; border-left-color: #10b981 !important; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>OPT Online Test API</h1>
+        <p class="subtitle">API эндпойнттери</p>
+        <ul class="api-list">
+            <li><span class="label">questions:</span> <a href="{{ base_url }}/api/questions/">{{ base_url }}/api/questions/</a></li>
+            <li><span class="label">subjects:</span> <a href="{{ base_url }}/api/subjects/">{{ base_url }}/api/subjects/</a></li>
+            <li><span class="label">register:</span> <a href="{{ base_url }}/api/register/">{{ base_url }}/api/register/</a></li>
+            <li><span class="label">payment:</span> <a href="{{ base_url }}/api/payment/">{{ base_url }}/api/payment/</a></li>
+            <li><span class="label">students:</span> <a href="{{ base_url }}/api/students/">{{ base_url }}/api/students/</a></li>
+            <li class="manage-link">
+                <span class="label">📝</span> <a href="{{ base_url }}/manage-questions/">Управление вопросами</a>
+            </li>
+        </ul>
+    </div>
+</body>
+</html>

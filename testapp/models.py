@@ -24,6 +24,7 @@ class Student(models.Model):
     paid = models.BooleanField(default=False)
     score = models.IntegerField(default=0)
     email = models.EmailField(max_length=100, blank=True, null=True)  # кошумча талаа
+    balance = models.DecimalField(max_digits=12, decimal_places=2, default=12500)  # виртуалдуу валюта (сом)
 
     def __str__(self):
         return f"{self.last_name} {self.first_name}"
@@ -57,21 +58,4 @@ class Payment(models.Model):
     def __str__(self):
         return f"{self.student} - {self.amount}"
 
-class Question(models.Model):
-    subject = models.ForeignKey('Subject', on_delete=models.CASCADE)
-    text = models.TextField()
-    option_a = models.CharField(max_length=255)
-    option_b = models.CharField(max_length=255)
-    option_c = models.CharField(max_length=255)
-    option_d = models.CharField(max_length=255)
-    correct_answer = models.CharField(max_length=1)
-
-    def __str__(self):
-        return f"{self.text} ({self.subject.name})"
-
-
-class AnswerOption(models.Model):
-    question = models.ForeignKey(Question, related_name='options', on_delete=models.CASCADE)
-    label = models.CharField(max_length=1)  # A B C D
-    text = models.CharField(max_length=255)
 

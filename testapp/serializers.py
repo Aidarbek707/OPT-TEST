@@ -15,8 +15,6 @@ class SubjectSerializer(serializers.ModelSerializer):
 
 
 class StudentSerializer(serializers.ModelSerializer):
-    subjects = SubjectSerializer(many=True, read_only=True)
-
     class Meta:
         model = Student
         fields = '__all__'
@@ -25,18 +23,19 @@ class StudentSerializer(serializers.ModelSerializer):
 class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment
-        fields = '__all__'
+        fields = ['id', 'student', 'amount', 'created_at']
 
 
-class AnswerOptionSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = AnswerOption
-        fields = ['label', 'text']
+
 
 
 class QuestionSerializer(serializers.ModelSerializer):
-    options = AnswerOptionSerializer(many=True)
+    score = serializers.SerializerMethodField()
 
     class Meta:
         model = Question
-        fields = ['id', 'text', 'options', 'score']
+        fields = ("id", "text", "score")
+
+    def get_score(self, obj):
+        return 0  # бул жерге өз логикаңды жаз
+

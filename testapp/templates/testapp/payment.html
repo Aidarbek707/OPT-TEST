@@ -120,6 +120,27 @@
             background: #0f6fd8;
         }
 
+        .btn-topup {
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-topup:hover { background: #218838; }
+        .btn-confirm {
+            padding: 12px 24px;
+            background: #17a2b8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-confirm:hover { background: #138496; }
+
         .secure {
             margin-top: 30px;
             text-align: center;
@@ -170,8 +191,20 @@
 
         <div class="info-box">
             <p>👤 Колдонуучу: <strong>{{ student.username }}</strong></p>
-            <p>💰 Баланс: <strong>{{ balance }} сом</strong></p>
+            <p>💰 Баланс: <strong id="balance-display">{{ balance }} сом</strong></p>
+            <p style="margin-top:15px;">
+                <button type="button" id="btn-topup" class="btn-topup">➕ Пополнить баланс</button>
+            </p>
+            <div id="topup-form" style="display:none; margin-top:15px; padding:15px; background:#fff; border-radius:12px; border:1px solid #ddd;">
+                <label>Сумма (сом):</label>
+                <input type="number" id="topup-amount" placeholder="1000000" min="1" step="1" style="margin-top:8px;">
+                <button type="button" id="btn-confirm-topup" class="btn-confirm" style="margin-top:12px;">Пополнить</button>
+                <span id="topup-msg" style="display:block; margin-top:8px; font-size:14px;"></span>
+            </div>
         </div>
+        {% if error %}
+        <div style="background:#ffebee;color:#c62828;padding:15px;border-radius:12px;margin-bottom:20px;">{{ error }}</div>
+        {% endif %}
 
         <!-- Форма -->
         <form method="post" action="{% url 'payment' %}">
@@ -207,9 +240,63 @@
             </ul>
         </div>
 
+        <p style="text-align:center; margin-top:15px;">
+            <a href="{% url 'manage_questions' %}" style="color:#2563eb; font-size:14px;">📝 Управление вопросами ОРТ теста</a>
+        </p>
         <div class="secure">
             🔒 Коопсуз төлөм · SSL корголгон (ДЕМО)
         </div>
     </div>
+    <script>
+        (function(){
+            var btnTopup = document.getElementById('btn-topup');
+            var topupForm = document.getElementById('topup-form');
+            var topupAmount = document.getElementById('topup-amount');
+            var btnConfirm = document.getElementById('btn-confirm-topup');
+            var balanceDisplay = document.getElementById('balance-display');
+            var topupMsg = document.getElementById('topup-msg');
+            var csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+            btnTopup.onclick = function(){
+                topupForm.style.display = topupForm.style.display === 'none' ? 'block' : 'none';
+                topupMsg.textContent = '';
+            };
+
+            function doTopup(){
+                var amt = parseFloat(topupAmount.value);
+                if (!amt || amt <= 0) {
+                    topupMsg.textContent = 'Введите сумму больше 0';
+                    topupMsg.style.color = '#c62828';
+                    return;
+                }
+                var fd = new FormData();
+                fd.append('amount', amt);
+                fd.append('csrfmiddlewaretoken', csrf);
+
+                fetch('{% url "topup_balance" %}', {
+                    method: 'POST',
+                    body: fd,
+                    credentials: 'same-origin',
+                    headers: {'X-Requested-With': 'XMLHttpRequest'}
+                })
+                .then(function(r){ return r.json().catch(function(){ return {error: 'Ошибка сервера'}; }); })
+                .then(function(data){
+                    if (data.error) {
+                        topupMsg.textContent = data.error;
+                        topupMsg.style.color = '#c62828';
+                        return;
+                    }
+                    balanceDisplay.textContent = data.balance + ' сом';
+                    topupMsg.textContent = 'Баланс пополнен!';
+                    topupMsg.style.color = '#2e7d32';
+                    topupAmount.value = '';
+                    setTimeout(function(){ topupForm.style.display = 'none'; topupMsg.textContent = ''; }, 1500);
+                });
+            }
+
+            btnConfirm.onclick = doTopup;
+            topupAmount.onkeypress = function(e){ if (e.key === 'Enter') doTopup(); };
+        })();
+    </script>
 </body>
 </html>

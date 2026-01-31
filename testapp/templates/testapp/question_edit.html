@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <title>Суроону өзгөртүү</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h1 { color: #1e3a5f; margin-bottom: 25px; }
+        label { display: block; margin-top: 12px; font-weight: 500; }
+        input, select { width: 100%; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #ccc; }
+        button { margin-top: 15px; padding: 12px 24px; background: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 16px; margin-right: 10px; }
+        button:hover { background: #1d4ed8; }
+        .cancel { background: #6b7280; }
+        .cancel:hover { background: #4b5563; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✏️ Суроону өзгөртүү</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label>Суроо тексти:</label>
+            <input type="text" name="text" value="{{ question.text }}" required>
+            <label>А вариант:</label>
+            <input type="text" name="option_a" value="{{ question.option_a }}" required>
+            <label>Б вариант:</label>
+            <input type="text" name="option_b" value="{{ question.option_b }}" required>
+            <label>В вариант:</label>
+            <input type="text" name="option_c" value="{{ question.option_c }}" required>
+            <label>Г вариант:</label>
+            <input type="text" name="option_d" value="{{ question.option_d }}" required>
+            <label>Туура жооп:</label>
+            <select name="correct_answer">
+                <option value="A" {% if question.correct_answer == 'A' %}selected{% endif %}>A</option>
+                <option value="B" {% if question.correct_answer == 'B' %}selected{% endif %}>B</option>
+                <option value="C" {% if question.correct_answer == 'C' %}selected{% endif %}>C</option>
+                <option value="D" {% if question.correct_answer == 'D' %}selected{% endif %}>D</option>
+            </select>
+            <div style="margin-top:20px;">
+                <button type="submit">Сакта</button>
+                <a href="{% url 'manage_questions' %}?subject={{ question.subject_id }}" class="cancel" style="display:inline-block;padding:12px 24px;background:#6b7280;color:white;text-decoration:none;border-radius:8px;">Артқа</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
